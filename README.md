@@ -7,7 +7,8 @@ A single page set on a 3D soccer pitch at night. Plain HTML, CSS and JavaScript,
 - `index.html`: the content
 - `style.css`: layout and type
 - `scene.js`: the pitch, drawn with a WebGL2 shader
-- `main.js`: scrolling, the lineup, the ball and the penalty game
+- `Omar-Jebril-Resume.pdf` and `img/resume.jpg`: the resume and its picture; replace both together
+- `main.js`: scrolling, the project lineup, the ball and the penalty game
 
 To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
