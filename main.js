@@ -16,7 +16,7 @@ const team=[
  ['fitfindr',5,'FitFindr','An AI agent that finds thrift clothes and styles them with what you own.',git('FitFindr')],
  ['pathreview',3,'PathReview','Open source, where I fixed a personal data leak.',['See experience','#experience']],
  ['initialview',6,'InitialView','My product management internship.',['See experience','#experience']],
- ['me',8,'Me','I’m the number 8, linking the team together. Tap a project to see what it does.'],
+ ['me',8,'Me',innerWidth>900?'Tap a project or professional experience to learn more.':'Tap a project to learn more.'],
  ['soccer',10,'SoccerAnalyzer','Watches match clips and works out each team’s formation.',git('soccer-formation-recognizer')],
  ['bulldozer',7,'Before the Bulldozer','Finds what’s worth saving in Nashville houses before they’re demolished.',git('before-the-bulldozer-calhacks')],
  ['partwatch',9,'PartWatch','Tracks PC part prices and flags the real deals.',['Live app','https://partwatch-dashboard.onrender.com'],git('partwatch')],
@@ -27,11 +27,11 @@ const follow=()=>{const m=men[team.findIndex(t=>t[0]===on)];$('pball').style.lef
 const line=f=>{let k=1;const put=(m,x,y)=>{m.style.left=x+'%';m.style.top=y+'%'};put(men[0],50,94);const r=f.split('-').map(Number);
  r.forEach((n,ri)=>{const y=77-ri*(62/(r.length-1));for(let j=0;j<n;j++){const x=n===1?50:n===2?30+40*j:n===3?18+32*j:n===4?12+25.3*j:10+20*j;put(men[k++],x,y+(n>3?(j%2?3.4:-3.4):0))}});
  $('form').textContent=`Change formation: ${f}`;follow()};
-const pick=id=>{on=id;const[,,name,text,...links]=team.find(t=>t[0]===id);$('card').innerHTML=`<b>${name}</b><p>${text}</p>${links.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}`;all('[data-p]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.p===id));follow()};
+const pick=id=>{on=id;const[,,name,text,...links]=team.find(t=>t[0]===id);$('card').innerHTML=`${id==='me'?'':`<b>${name}</b>`}<p>${text}</p>${links.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}`;all('[data-p]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.p===id));follow()};
 all('.pills a').forEach(a=>a.setAttribute('role','button'));
-$('projects').addEventListener('click',e=>{const m=e.target.closest('[data-p]');if(!m||e.metaKey||e.ctrlKey)return;e.preventDefault();pick(m.dataset.p)});
+$('projects').addEventListener('click',e=>{const m=e.target.closest('[data-p]');if(!m||e.metaKey||e.ctrlKey)return;e.preventDefault();pick(m.dataset.p);if(m.dataset.p==='me')glide('top')});
 $('projects').addEventListener('keydown',e=>{if(e.key===' '&&e.target.matches('.pills a')){e.preventDefault();pick(e.target.dataset.p)}});
-$('form').onclick=()=>line(forms[shape=(shape+1)%forms.length]);line(forms[0]);pick(innerWidth>900?'me':'partwatch');
+$('form').onclick=()=>line(forms[shape=(shape+1)%forms.length]);line(forms[0]);pick('me');
 
 // arrive softly
 let seen;{const groups=all('.txt-r');groups.forEach(g=>[...g.children].forEach((c,i)=>{c.dataset.r='';c.style.setProperty('--i',Math.min(i,5))}));

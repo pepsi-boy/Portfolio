@@ -31,7 +31,7 @@ nav a{color:var(--ink);text-decoration:none}.me{font-weight:500;font-size:18px;l
 #projects{overflow-x:clip}#projects .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pills h3{width:100%;font-size:22px;font-weight:500;letter-spacing:-.01em;color:var(--gold);margin-bottom:2px}
 .pills a{line-height:44px;padding:0 17px;border-radius:99px;border:1px solid #ffffff4d;background:#07060580;color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;transition:background .4s,color .4s}.pills a:hover{border-color:var(--gold)}.pills a[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#120d02}
-.card{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);min-height:154px}.card b{font-weight:400;font-size:25px;letter-spacing:-.02em}.card p{margin-top:4px}.card a{display:inline-block;line-height:44px;margin-right:24px;font-weight:500}
+.card{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);min-height:154px}.card b{font-weight:400;font-size:25px;letter-spacing:-.02em}.card p{margin-top:4px;max-width:42ch}.card a{display:inline-block;line-height:44px;margin-right:24px;font-weight:500}
 .p{border:0;padding:0;background:none;font-family:inherit;cursor:pointer}.p .lit{opacity:0;transition:opacity .5s}.p[aria-pressed=true] .lit{opacity:1}#projects .seg{justify-content:center;position:relative;margin-top:76px}
 .stage{perspective:1100px;perspective-origin:50% 0}
 .pitch{position:relative;aspect-ratio:10/9;transform-style:preserve-3d;transform:rotateX(calc(46deg + var(--ty,0)*1deg)) rotateZ(calc(var(--tx,0)*1deg));margin:-7% 5% -9% 1%}
