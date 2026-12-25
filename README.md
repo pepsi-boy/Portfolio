@@ -1,6 +1,6 @@
 # Omar Jebril's portfolio
 
-Live at https://pepsi-boy.github.io/Portfolio/
+Live at https://omarjebril.me/
 
 A single page set on a 3D soccer pitch at night. Plain HTML, CSS and JavaScript, with no build step.
 
